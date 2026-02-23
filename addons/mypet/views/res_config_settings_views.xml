@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_mypet" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.mypet</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app name="mypet" string="My Pet" data-key="mypet">
+                    <block title="Pet Management" name="pet_management_block">
+                        <setting title="Duplicate Name Check" help="Do not allow to create pets with the same name">
+                            <field name="mypet_is_check_duplicated_pet_name"/>
+                        </setting>
+
+                        <setting string="Default Price" help="Set the default basic price for new pets">
+                            <field name="default_basic_price"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

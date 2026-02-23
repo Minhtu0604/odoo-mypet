@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="super_pet_form_view" model="ir.ui.view">
+            <field name="name">super.pet.form.view</field>
+            <field name="model">super.pet</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name" string="Pet Name"/>
+                            <h1><field name="name" placeholder="e.g. Kittie"/></h1>
+                            <label for="owner_id"/>
+                            <h3><field name="owner_id"/></h3>
+                        </div>
+                        <group>
+                            <group string="Siêu năng lực">
+                                <field name="is_super_strength"/>
+                                <field name="is_fly"/>
+                                <field name="planet"/>
+                            </group>
+                            <group string="Thông tin cơ bản">
+                                <field name="age"/>
+                                <field name="weight"/>
+                                <field name="dob"/>
+                                <field name="gender"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="general_information" string="General Information">
+                                <group>
+                                    <field name="nickname"/>
+                                    <field name="description"/>
+                                </group>
+                            </page>
+                            <page name="additional_information" string="Additional Information">
+                                <group>
+                                    <field name="pet_image" widget="image" class="oe_avatar"/>
+                                    <field name="product_ids" widget="many2many_tags"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="super_pet_list_view" model="ir.ui.view">
+            <field name="name">super.pet.list.view</field>
+            <field name="model">super.pet</field>
+            <field name="arch" type="xml">
+                <list string="Super Pets" default_order="create_date desc">
+                    <field name="name"/>
+                    <field name="nickname"/>
+                    <field name="age"/>
+                    <field name="gender"/>
+                    <field name="owner_id"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="action_super_pet" model="ir.actions.act_window">
+            <field name="name">Super Pet</field>
+            <field name="res_model">super.pet</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem id="menu_super_pet_child"
+            name="Super Pets"
+            parent="mypet.menu_my_pet_root"
+            action="action_super_pet"
+            sequence="20"/>
+
+    </data>
+</odoo>
